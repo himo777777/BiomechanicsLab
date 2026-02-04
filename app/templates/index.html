@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}BiomechanicsLab - Klinisk biomekanikutbildning{% endblock %}
+
+{% block content %}
+<div class="page-header" style="text-align: center; margin-bottom: 3rem;">
+    <h1 class="page-title">BiomechanicsLab</h1>
+    <p class="page-subtitle">Interaktiv 3D-visualisering för ortopedisk utbildning</p>
+</div>
+
+<!-- Quick Scenarios -->
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-header">
+        <h3 class="card-title">Vanliga patientfrågor</h3>
+    </div>
+    <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+            <a href="/hip/lever?scenario=walking" class="preset-btn" style="text-decoration: none; color: inherit;">
+                <div class="preset-btn-title">"Varför gör det ont när jag går?"</div>
+                <div class="preset-btn-desc">Förstå höftbelastning vid gång</div>
+            </a>
+            <a href="/hip/lever?scenario=obesity" class="preset-btn" style="text-decoration: none; color: inherit;">
+                <div class="preset-btn-title">"Varför ska jag gå ner i vikt?"</div>
+                <div class="preset-btn-desc">Se hur vikten påverkar ledkrafter</div>
+            </a>
+            <a href="/knee/kinematics?scenario=squat" class="preset-btn" style="text-decoration: none; color: inherit;">
+                <div class="preset-btn-title">"Varför gör det ont att böja knät?"</div>
+                <div class="preset-btn-desc">Patellofemorala krafter vid böjning</div>
+            </a>
+            <a href="/spine/loading?scenario=posture" class="preset-btn" style="text-decoration: none; color: inherit;">
+                <div class="preset-btn-title">"Varför är sittande dåligt för ryggen?"</div>
+                <div class="preset-btn-desc">Disktryck vid olika hållningar</div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Joint Cards -->
+<div class="joint-grid">
+    <a href="/hip/lever" class="joint-card">
+        <div class="joint-card-icon">🦴</div>
+        <div class="joint-card-body">
+            <h3 class="joint-card-title">Höft</h3>
+            <p class="joint-card-desc">Ledkrafter, hävarmsberäkning, protes och artros</p>
+        </div>
+    </a>
+
+    <a href="/knee/kinematics" class="joint-card">
+        <div class="joint-card-icon">🦵</div>
+        <div class="joint-card-body">
+            <h3 class="joint-card-title">Knä</h3>
+            <p class="joint-card-desc">Kinematik, ACL/PCL, menisk, patellofemoral belastning</p>
+        </div>
+    </a>
+
+    <a href="/shoulder/mechanics" class="joint-card">
+        <div class="joint-card-icon">💪</div>
+        <div class="joint-card-body">
+            <h3 class="joint-card-title">Axel</h3>
+            <p class="joint-card-desc">Rotatorkuff, impingement, instabilitet</p>
+        </div>
+    </a>
+
+    <a href="/spine/loading" class="joint-card">
+        <div class="joint-card-icon">🦴</div>
+        <div class="joint-card-body">
+            <h3 class="joint-card-title">Rygg</h3>
+            <p class="joint-card-desc">Disktryck, hållning, ergonomi</p>
+        </div>
+    </a>
+
+    <a href="/ankle/anatomy" class="joint-card">
+        <div class="joint-card-icon">🦶</div>
+        <div class="joint-card-body">
+            <h3 class="joint-card-title">Fotled</h3>
+            <p class="joint-card-desc">Anatomi, ligament, frakturer</p>
+        </div>
+    </a>
+</div>
+
+<!-- Info Section -->
+<div class="explanation-box" style="margin-top: 3rem;">
+    <h3 class="explanation-title">Om BiomechanicsLab</h3>
+    <p class="explanation-simple">
+        BiomechanicsLab är ett verktyg för ortopeder och fysioterapeuter att visualisera
+        biomekaniska koncept för patienter under konsultationer. Använd <strong>Patientläge</strong>
+        för förenklade förklaringar med vardagsspråk.
+    </p>
+    <div class="explanation-analogy">
+        <div class="explanation-analogy-label">Funktioner</div>
+        <ul style="margin: 0; padding-left: 1.5rem;">
+            <li>Interaktiva 3D-modeller som du kan rotera och zooma</li>
+            <li>Kraftberäkningar för höft, knä och rygg</li>
+            <li>Patientvänliga förklaringar med analogier</li>
+            <li>Förinställda kliniska scenarios</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

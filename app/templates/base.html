@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BiomechanicsLab{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        /* 3D Model Labels */
+        .model-label {
+            background: rgba(0, 0, 0, 0.6);
+            color: rgba(255, 255, 255, 0.95);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
+            pointer-events: none;
+            border-left: 2px solid #3b82f6;
+        }
+
+        .model-label.bone { border-left-color: #f5e6d3; }
+        .model-label.cartilage { border-left-color: #66d9ff; }
+        .model-label.ligament { border-left-color: #c4a57b; }
+        .model-label.muscle { border-left-color: #ff6b6b; }
+        .model-label.force { border-left-color: #ffcc00; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <a href="/">BiomechanicsLab</a>
+        </div>
+        <div class="nav-links">
+            <a href="/hip/lever" class="nav-link {% if request.path.startswith('/hip') %}active{% endif %}">Höft</a>
+            <a href="/knee/kinematics" class="nav-link {% if request.path.startswith('/knee') %}active{% endif %}">Knä</a>
+            <a href="/shoulder/mechanics" class="nav-link {% if request.path.startswith('/shoulder') %}active{% endif %}">Axel</a>
+            <a href="/spine/loading" class="nav-link {% if request.path.startswith('/spine') %}active{% endif %}">Rygg</a>
+            <a href="/ankle/anatomy" class="nav-link {% if request.path.startswith('/ankle') %}active{% endif %}">Fotled</a>
+        </div>
+        <div class="nav-mode">
+            <button id="patientModeToggle" class="mode-toggle">
+                <span class="mode-icon">👨‍⚕️</span>
+                <span class="mode-text">Kliniskt läge</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>BiomechanicsLab - Interaktiv biomekanikutbildning för ortopedi</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/biomechanics-models.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+
+    <script>
+        // Patient Mode Toggle
+        const patientMode = {
+            enabled: false,
+            toggle() {
+                this.enabled = !this.enabled;
+                document.body.classList.toggle('patient-mode', this.enabled);
+                const btn = document.getElementById('patientModeToggle');
+                if (btn) {
+                    btn.querySelector('.mode-text').textContent = this.enabled ? 'Patientläge' : 'Kliniskt läge';
+                    btn.querySelector('.mode-icon').textContent = this.enabled ? '👥' : '👨‍⚕️';
+                }
+                // Dispatch event for components to react
+                window.dispatchEvent(new CustomEvent('patientModeChange', { detail: { enabled: this.enabled }}));
+            }
+        };
+
+        document.getElementById('patientModeToggle')?.addEventListener('click', () => patientMode.toggle());
+    </script>
+</body>
+</html>

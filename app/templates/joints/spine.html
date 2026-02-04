@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}Rygg - Disktryck | BiomechanicsLab{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Ryggkotor och disktryck</h1>
+    <p class="page-subtitle">Intervertebralt disktryck vid olika hållningar</p>
+</div>
+
+<div class="simulator-grid">
+    <!-- 3D Visualization -->
+    <div class="card">
+        <div id="spineVisualization" class="visualization-container" style="height: 500px;">
+            <div class="visualization-label">RYGG</div>
+            <div class="visualization-controls">
+                <p>🖱️ Vänsterklick + dra = Rotera</p>
+                <p>⚙️ Scrolla = Zooma</p>
+            </div>
+        </div>
+
+        <!-- Pressure Display -->
+        <div class="card-body">
+            <h4 style="margin-bottom: 1rem; font-weight: 600;">Disktryck L4/L5</h4>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-value" id="postureMultiplier">1.0×</div>
+                    <div class="result-label">Relativ belastning</div>
+                </div>
+                <div class="result-item highlight">
+                    <div class="result-value" id="discPressure">500</div>
+                    <div class="result-label">Disktryck (kPa)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Hållning</h3>
+            </div>
+            <div class="card-body">
+                <div class="control-group">
+                    <select id="postureSelect" style="font-size: 0.95rem;">
+                        <option value="lying">Liggande</option>
+                        <option value="standing" selected>Stående</option>
+                        <option value="sitting_upright">Sittande (upprätt)</option>
+                        <option value="sitting_slouched">Sittande (framåtlutad)</option>
+                        <option value="standing_bent">Stående (framåtböjd)</option>
+                        <option value="lifting_correct">Lyft (korrekt teknik)</option>
+                        <option value="lifting_incorrect">Lyft (felaktig teknik)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Buren last</label>
+                    <div class="control-value"><span id="loadValue">0</span> <span class="control-unit">kg</span></div>
+                    <input type="range" id="loadSlider" min="0" max="30" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Anatomiska strukturer</h3>
+            </div>
+            <div class="card-body">
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb;">
+                        <strong style="color: #f5e6d3;">●</strong> Kotornas corpus (kropp)
+                    </li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb;">
+                        <strong style="color: #f5e6d3;">●</strong> Processus spinosus (taggutskott)
+                    </li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb;">
+                        <strong style="color: #f5e6d3;">●</strong> Processus transversus
+                    </li>
+                    <li style="padding: 0.5rem 0;">
+                        <strong style="color: #b8c5ff;">●</strong> Intervertebral disk
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Hållningsjämförelse</h3>
+            </div>
+            <div class="card-body">
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-posture="lying">
+                        <div class="preset-btn-title">Liggande</div>
+                        <div class="preset-btn-desc">Lägst tryck (25%)</div>
+                    </button>
+                    <button class="preset-btn active" data-posture="standing">
+                        <div class="preset-btn-title">Stående</div>
+                        <div class="preset-btn-desc">Referens (100%)</div>
+                    </button>
+                    <button class="preset-btn" data-posture="sitting_slouched">
+                        <div class="preset-btn-title">Sittande (kutig)</div>
+                        <div class="preset-btn-desc">Högt tryck (185%)</div>
+                    </button>
+                    <button class="preset-btn" data-posture="lifting_incorrect">
+                        <div class="preset-btn-title">Felaktig lyft</div>
+                        <div class="preset-btn-desc">Högst tryck (340%)</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Patient Explanation -->
+<div class="explanation-box">
+    <h3 class="explanation-title">💬 Förklaring för patienten</h3>
+    <p class="explanation-simple" id="explanationSimple">
+        Att sitta framåtlutad ökar trycket på diskarna med <strong>85%</strong> jämfört med att stå.
+        Dina diskar är som gelédroppar - när du lutar framåt klämmer du framsidan och pressar gelén bakåt mot nerverna.
+    </p>
+    <div class="explanation-analogy">
+        <div class="explanation-analogy-label">Tänk så här</div>
+        <p>
+            Din ryggrad är som ett torn av klossar med kuddar emellan. När du lutar framåt
+            klämer du framsidan av varje kudde, vilket pressar fyllningen bakåt.
+            Att sitta upprätt håller trycket jämnt fördelat.
+        </p>
+    </div>
+    <p class="explanation-clinical">
+        <strong>Klinisk betydelse:</strong> God hållning och regelbundna rörelsepauser är viktiga.
+        Ländryggsstöd hjälper till att behålla den naturliga lordosen.
+    </p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const spineModel = new SpineModel('spineVisualization');
+
+    const postureSelect = document.getElementById('postureSelect');
+    const loadSlider = document.getElementById('loadSlider');
+    const loadValue = document.getElementById('loadValue');
+    const postureMultiplier = document.getElementById('postureMultiplier');
+    const discPressure = document.getElementById('discPressure');
+
+    async function updateCalculations() {
+        const data = {
+            body_weight: 80,
+            posture: postureSelect.value,
+            load: parseInt(loadSlider.value)
+        };
+
+        try {
+            const response = await fetch('/api/spine/pressure', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            postureMultiplier.textContent = (result.relative_pressure * 100).toFixed(0) + '%';
+            discPressure.textContent = Math.round(result.disc_pressure_kpa);
+
+            updateExplanation(result.relative_pressure, postureSelect.options[postureSelect.selectedIndex].text);
+
+        } catch (error) {
+            console.error('Error calculating pressure:', error);
+        }
+    }
+
+    function updateExplanation(multiplier, postureName) {
+        const percentIncrease = Math.round((multiplier - 1) * 100);
+        let text = '';
+
+        if (multiplier < 1) {
+            text = `${postureName} minskar disktrycket med <strong>${Math.abs(percentIncrease)}%</strong> jämfört med att stå. Detta är den bästa positionen för din rygg.`;
+        } else if (multiplier === 1) {
+            text = `Stående är referenspositionen. Disktrycket är normalt och jämnt fördelat.`;
+        } else {
+            text = `${postureName} ökar disktrycket med <strong>${percentIncrease}%</strong> jämfört med att stå. Undvik denna position under långa perioder.`;
+        }
+
+        document.getElementById('explanationSimple').innerHTML = text;
+    }
+
+    postureSelect.addEventListener('change', updateCalculations);
+
+    loadSlider.addEventListener('input', () => {
+        loadValue.textContent = loadSlider.value;
+        updateCalculations();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            postureSelect.value = this.dataset.posture;
+            updateCalculations();
+        });
+    });
+
+    updateCalculations();
+});
+</script>
+{% endblock %}
